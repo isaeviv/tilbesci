@@ -1,6 +1,18 @@
 class BatchesController < ApplicationController
   before_action :set_batch, only: %i[ translate parse show edit update destroy ]
 
+  def build
+    if @batch.state.in_progress?
+      redirect_to @batch, alert: t(".alert")
+      return
+    end
+
+    target_locale = params[:target_locale]
+    job = Building::BuildBatchJob.perform_later(@batch.id, target_locale)
+
+    redirect_to @batch, notice: t(".notice", job_id: job.job_id)
+  end
+
   def translate
     if @batch.state.in_progress? || @batch.state.translated?
       redirect_to @batch, alert: t(".alert")

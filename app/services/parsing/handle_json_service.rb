@@ -23,6 +23,8 @@ module Parsing
     end
 
     def save_translations(key_name:, value:)
+      # TODO чтобы ключи не дублировались между партиями надо убрать отсюда файл
+      # но прописывать его перед сохранением
       translation_key = batch.translation_keys.find_or_create_by!(name: key_name, game_id: game.id, source_file: source_file)
       translation = translation_key.translations.find_or_initialize_by(locale: locale)
       translation.value = value

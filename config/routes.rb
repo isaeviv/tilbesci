@@ -9,8 +9,12 @@ Rails.application.routes.draw do
     resources :translations
     resources :translation_keys
     resources :batches do 
-      post :parse, on: :member
-      post :translate, on: :member
+       member do
+        post :parse
+        post :translate
+        post :build
+        get  :download
+      end
     end
     resources :games
   end

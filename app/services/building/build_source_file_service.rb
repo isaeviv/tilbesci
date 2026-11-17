@@ -1,0 +1,50 @@
+module Building
+  class BuildSourceFileService < BaseService
+
+    attr_reader :source_file, :target_locale, :target_format, :formatter
+
+    def initialize source_file, target_locale, target_format: :json
+      @source_file = source_file
+      @target_locale = target_locale
+      @target_format = :json
+      @formatter = FORMATTERS[target_format]
+    end
+
+    def call
+      tempfile = Tempfile.new(["translations_export", ".#{@formatter.extension}"])
+
+      tempfile.write(formatter.header)
+
+      is_first = true
+
+      source_file.translation_keys.in_batches(of: 500) do |batch|
+
+        translations_by_key = Translation.where(
+          translation_key_id: batch,
+          locale: target_locale
+        ).index_by(&:translation_key_id)
+
+        batch.each do |key|
+          value = translations_by_key[key.id]&.value || ""
+
+          tempfile.write(formatter.separator) unless is_first
+          tempfile.write(formatter.format_line(key.name, value))
+          is_first = false
+        end
+      end
+
+      tempfile.write(formatter.footer)
+
+      # Возвращаем указатель файла в начало, чтобы его можно было прочитать
+      tempfile.rewind
+
+      # @source_file.exported_file.attach(io: tempfile, filename: "out.#{@formatter.extension}")
+
+      yield(tempfile) if block_given?
+
+      ensure
+        tempfile.close
+        tempfile.unlink
+    end
+  end
+end
