@@ -19,6 +19,7 @@ module Building
 
       source_file.translation_keys.in_batches(of: 500) do |batch|
 
+        # TODO fallback локаль
         translations_by_key = Translation.where(
           translation_key_id: batch,
           locale: target_locale
