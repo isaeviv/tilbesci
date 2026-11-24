@@ -3,12 +3,13 @@
 # Table name: source_files
 # Database name: primary
 #
-#  id         :bigint           not null, primary key
-#  file       :string
-#  status     :integer          default("pending"), not null
-#  created_at :datetime         not null
-#  updated_at :datetime         not null
-#  batch_id   :bigint           not null
+#  id            :bigint           not null, primary key
+#  exported_file :string
+#  file          :string
+#  status        :integer          default("pending"), not null
+#  created_at    :datetime         not null
+#  updated_at    :datetime         not null
+#  batch_id      :bigint           not null
 #
 # Indexes
 #
@@ -27,6 +28,7 @@ class SourceFile < ApplicationRecord
   enumerize :status, in: { pending: 0, processing: 1, processed: 2, failed: 3, translating: 4, translated: 5}, default: :pending, scope: true
 
   mount_uploader :file, FileUploader
+  mount_uploader :exported_file, FileUploader
 
   validates :file, presence: true
 

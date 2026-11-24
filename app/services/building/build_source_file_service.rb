@@ -35,10 +35,10 @@ module Building
 
       tempfile.write(formatter.footer)
 
-      # Возвращаем указатель файла в начало, чтобы его можно было прочитать
       tempfile.rewind
 
-      # @source_file.exported_file.attach(io: tempfile, filename: "out.#{@formatter.extension}")
+      exported_filename = source_file.file.file.original_filename rescue "out.#{formatter.extension}"
+      source_file.exported_file.attach(io: tempfile, filename: exported_filename)
 
       yield(tempfile) if block_given?
 

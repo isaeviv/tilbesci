@@ -3,12 +3,13 @@
 # Table name: source_files
 # Database name: primary
 #
-#  id         :bigint           not null, primary key
-#  file       :string
-#  status     :integer          default("pending"), not null
-#  created_at :datetime         not null
-#  updated_at :datetime         not null
-#  batch_id   :bigint           not null
+#  id            :bigint           not null, primary key
+#  exported_file :string
+#  file          :string
+#  status        :integer          default("pending"), not null
+#  created_at    :datetime         not null
+#  updated_at    :datetime         not null
+#  batch_id      :bigint           not null
 #
 # Indexes
 #
