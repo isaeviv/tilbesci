@@ -8,17 +8,16 @@ Rails.application.routes.draw do
     get "pages/dashboard"
     resources :translations
     resources :translation_keys
-    resources :batches do 
-       member do
-        post :parse
-        post :translate
-        post :build
-        get  :download
+    resources :games do
+      post :translate, on: :member
+
+      resources :source_files, only: [:create, :destroy]
+      resources :exports, only: [:index, :create, :show, :destroy] do
+        get :download, on: :member
       end
     end
-    resources :games
   end
-  
+
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.

@@ -2,8 +2,7 @@ require 'rails_helper'
 
 RSpec.describe Parsing::HandleSourceFileJob, type: :job do
   let(:game) { create(:game) }
-  let(:batch) { create(:batch, game: game, source_locale: :en) }
-  let(:source_file) { create(:source_file, batch: batch) }
+  let(:source_file) { create(:source_file, game: game) }
 
   describe "#perform" do
     it "calls HandleJsonService for the source file" do

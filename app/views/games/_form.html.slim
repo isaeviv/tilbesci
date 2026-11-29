@@ -12,6 +12,12 @@
     = f.label :name, class: 'label'
     .control
       = f.text_field :name, class: 'input'
+  .block
+    = cocooned_container do
+      = f.fields_for :source_files do |sf|
+        = render 'source_file_fields', f: sf
+      .links
+        = cocooned_add_item_link t('batches.forms.add_file'), f, :source_files, class: 'button is-link is-small is-rounded'
 
   .field
     .control

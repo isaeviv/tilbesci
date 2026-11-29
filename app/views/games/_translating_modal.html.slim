@@ -5,18 +5,18 @@
       p.modal-card-title
         = t(".title")
       button.delete[aria-label="close" data-action="click->modal#close"]
-    = form_with url: translate_batch_path(batch), method: :post, local: true do |f|
+    = form_with url: translate_game_path(game), method: :post, local: true do |f|
       section.modal-card-body
           .field
             = f.label :source_locale, t(".source_locale"), class: "label"
             .control
               .select.is-fullwidth
-                = f.select :source_locale, Batch.source_locale.options, { selected: batch.source_locale || :en }, class: "select"
+                = f.select :source_locale, I18n.available_locales, { selected: :ru }, class: "select"
           .field
             = f.label :target_locale, t(".target_locale"), class: "label"
             .control
               .select.is-fullwidth
-                = f.select :target_locale, Batch.source_locale.options, {}, class: "select"
+                = f.select :target_locale, I18n.available_locales, { selected: :kjh }, class: "select"
       footer.modal-card-foot
         .buttons
           = f.submit t(".submit"), class: "button is-primary is-rounded"

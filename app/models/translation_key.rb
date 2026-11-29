@@ -6,11 +6,11 @@
 #  id             :bigint           not null, primary key
 #  description    :text
 #  name           :string
+#  outdated       :boolean          default(FALSE), not null
 #  state          :string
 #  translated     :boolean
 #  created_at     :datetime         not null
 #  updated_at     :datetime         not null
-#  batch_id       :integer
 #  game_id        :integer
 #  source_file_id :bigint
 #
@@ -26,8 +26,7 @@ class TranslationKey < ApplicationRecord
   extend Enumerize
 
   belongs_to :game
-  belongs_to :batch, optional: true
-  belongs_to :source_file, optional: true
+  belongs_to :source_file
   has_many :translations, dependent: :destroy
 
   enumerize :state, in: [:pending, :translated, :failure], default: :pending
@@ -39,6 +38,6 @@ class TranslationKey < ApplicationRecord
   end
 
    def self.ransackable_associations(auth_object = nil)
-    ["batch", "game", "source_file", "translations"]
+    ["game", "source_file", "translations"]
   end
 end

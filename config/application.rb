@@ -31,8 +31,13 @@ module Tilbesci
     config.app_generators.test_framework :rspec
 
     # Configure available locales
-    config.i18n.available_locales = [:en, :ru]
+    config.i18n.available_locales = [:en, :ru, :kjh, :eo, :isv]
     config.i18n.default_locale = :ru
-    config.i18n.fallbacks = { ru: :en }
+    config.i18n.fallbacks = { 
+                              ru: :en, 
+                              kjh: :ru,
+                              eo: :ru,
+                              isv: :ru
+                            }
   end
 end

@@ -10,33 +10,43 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_11_20_071933) do
+ActiveRecord::Schema[8.1].define(version: 2026_11_24_154627) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
-  create_table "batches", force: :cascade do |t|
-    t.integer "game_id"
-    t.string "codename"
-    t.string "state"
+  create_table "exports", force: :cascade do |t|
+    t.bigint "game_id", null: false
+    t.string "locale", null: false
+    t.jsonb "fallback_locales", default: [], null: false
+    t.integer "version", null: false
+    t.string "name"
+    t.string "status", default: "queued", null: false
+    t.string "file"
+    t.jsonb "stats", default: {}, null: false
+    t.text "error_message"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.string "source_locale"
+    t.index ["game_id", "locale", "version"], name: "index_exports_on_game_id_and_locale_and_version", unique: true
+    t.index ["game_id"], name: "index_exports_on_game_id"
   end
 
   create_table "games", force: :cascade do |t|
     t.string "name"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.string "source_locale", default: "ru", null: false
+    t.jsonb "fallback_chains", default: {}, null: false
   end
 
   create_table "source_files", force: :cascade do |t|
-    t.bigint "batch_id", null: false
     t.string "file"
     t.integer "status", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.string "exported_file"
-    t.index ["batch_id"], name: "index_source_files_on_batch_id"
+    t.bigint "game_id", null: false
+    t.string "relative_path"
+    t.index ["game_id"], name: "index_source_files_on_game_id"
   end
 
   create_table "translation_keys", force: :cascade do |t|
@@ -47,8 +57,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_20_071933) do
     t.boolean "translated"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.integer "batch_id"
     t.bigint "source_file_id"
+    t.boolean "outdated", default: false, null: false
     t.index ["source_file_id"], name: "index_translation_keys_on_source_file_id"
   end
 
@@ -60,13 +70,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_11_20_071933) do
     t.string "source"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.integer "batch_id"
     t.index ["locale", "state"], name: "index_translations_on_locale_and_state"
     t.index ["locale"], name: "index_translations_on_locale"
     t.index ["state"], name: "index_translations_on_state"
     t.index ["translation_key_id", "locale"], name: "index_translations_on_translation_key_id_and_locale", unique: true
   end
 
-  add_foreign_key "source_files", "batches"
+  add_foreign_key "exports", "games"
+  add_foreign_key "source_files", "games"
   add_foreign_key "translation_keys", "source_files"
 end

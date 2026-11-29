@@ -6,22 +6,23 @@
 #  id            :bigint           not null, primary key
 #  exported_file :string
 #  file          :string
+#  relative_path :string
 #  status        :integer          default("pending"), not null
 #  created_at    :datetime         not null
 #  updated_at    :datetime         not null
-#  batch_id      :bigint           not null
+#  game_id       :bigint           not null
 #
 # Indexes
 #
-#  index_source_files_on_batch_id  (batch_id)
+#  index_source_files_on_game_id  (game_id)
 #
 # Foreign Keys
 #
-#  fk_rails_...  (batch_id => batches.id)
+#  fk_rails_...  (game_id => games.id)
 #
 FactoryBot.define do
   factory :source_file do
-    association :batch
+    association :game
     file { Rack::Test::UploadedFile.new(Rails.root.join('spec', 'fixtures', 'files', 'test.json'), 'application/json') }
     status { :pending }
   end

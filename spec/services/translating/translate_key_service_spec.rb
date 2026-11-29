@@ -2,8 +2,7 @@ require 'rails_helper'
 
 RSpec.describe Translating::TranslateKeyService, type: :service do
   let(:game) { create(:game) }
-  let(:batch) { create(:batch, game: game) }
-  let(:source_file) { create(:source_file, batch: batch) }
+  let(:source_file) { create(:source_file, game: game) }
   let(:translation_key) { create(:translation_key, game: game, source_file: source_file) }
   
   describe '#call' do

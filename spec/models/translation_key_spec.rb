@@ -8,11 +8,11 @@ require 'rails_helper'
 #  id             :bigint           not null, primary key
 #  description    :text
 #  name           :string
+#  outdated       :boolean          default(FALSE), not null
 #  state          :string
 #  translated     :boolean
 #  created_at     :datetime         not null
 #  updated_at     :datetime         not null
-#  batch_id       :integer
 #  game_id        :integer
 #  source_file_id :bigint
 #

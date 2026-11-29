@@ -4,7 +4,7 @@ class TranslationKeysController < ApplicationController
   # GET /translation_keys or /translation_keys.json
   def index
     @q = TranslationKey.ransack(params[:q])
-    @pagy, @translation_keys = pagy(:offset, @q.result(distinct: true).includes(:translations, :batch, :game), limit: 20)
+    @pagy, @translation_keys = pagy(:offset, @q.result(distinct: true).includes(:translations, :game), limit: 20)
   end
 
   # GET /translation_keys/1 or /translation_keys/1.json
